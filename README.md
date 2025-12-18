@@ -7,10 +7,9 @@ Coletar dados de preços de alimentos básicos, armazenar em um formato organiza
 
 ## Escopo Inicial
 **Alimentos monitorados:**
-- Arroz
-- Feijão
-- Frango
-- Leite
+- Ovo
+- Batata
+- Cebola
 
 **Fontes de dados:**
 - CEAGESP (preços diários)
