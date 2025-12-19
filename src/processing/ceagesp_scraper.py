@@ -12,6 +12,11 @@ from pathlib import Path
 
 def get_ceagesp_page():
     # Acess page of ceagesp and return the HTML of "DIVERSOS" table
+    now = datetime.now().weekday()
+    # 1 3 5
+    if now in [0, 2, 4, 6]:
+        return None
+
     url = "https://ceagesp.gov.br/cotacoes/#cotacao"
     service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service)
@@ -80,4 +85,5 @@ def html_to_raw_csv(html):
 
     df.to_csv(final_path, index=False)
 
-html_to_raw_csv(get_ceagesp_page())
+if get_ceagesp_page() is not None:
+    html_to_raw_csv(get_ceagesp_page)
